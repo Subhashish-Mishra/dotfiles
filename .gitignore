@@ -3,3 +3,4 @@ config/sway/bar-choice
 config/sway/layout-mode
 *.bak
 *.bk
+config/gtk-3.0/bookmarks
