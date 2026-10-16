@@ -1,0 +1,230 @@
+[
+  {
+    "name": "dp1",
+    "output": "DP-1",
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "include": [
+      "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+      "custom/modhint",
+      "sway/workspaces",
+      "sway/mode",
+      "custom/layout"
+    ],
+    "modules-center": [
+      "sway/window"
+    ],
+    "modules-right": [
+      "custom/media-info",
+      "custom/media-prev",
+      "custom/media-play",
+      "custom/media-next",
+      "custom/media",
+      "pulseaudio",
+      "cpu",
+      "memory",
+      "tray",
+      "clock",
+      "custom/notif",
+      "custom/power"
+    ],
+    "custom/modhint": {
+      "format": "󰖳  Super",
+      "tooltip": false,
+      "on-click": "pkill -x fuzzel || fuzzel --output=DP-1"
+    },
+    "sway/workspaces": {
+      "all-outputs": false,
+      "disable-scroll": false,
+      "persistent-workspaces": {
+        "1": [
+          "DP-1"
+        ],
+        "2": [
+          "DP-1"
+        ],
+        "3": [
+          "DP-1"
+        ],
+        "4": [
+          "DP-1"
+        ],
+        "5": [
+          "DP-1"
+        ],
+        "6": [
+          "DP-1"
+        ],
+        "7": [
+          "DP-1"
+        ],
+        "8": [
+          "DP-1"
+        ],
+        "9": [
+          "DP-1"
+        ],
+        "10": [
+          "DP-1"
+        ]
+      },
+      "format": "{name}"
+    }
+  },
+  {
+    "name": "dp2",
+    "output": "DP-2",
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "include": [
+      "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+      "custom/modhint",
+      "sway/workspaces",
+      "sway/mode",
+      "custom/layout"
+    ],
+    "modules-center": [
+      "sway/window"
+    ],
+    "modules-right": [
+      "custom/media-info",
+      "custom/media-prev",
+      "custom/media-play",
+      "custom/media-next",
+      "custom/media",
+      "pulseaudio",
+      "clock"
+    ],
+    "custom/modhint": {
+      "format": "󰘵  Alt R",
+      "tooltip": false,
+      "on-click": "pkill -x fuzzel || fuzzel --output=DP-2"
+    },
+    "sway/workspaces": {
+      "all-outputs": false,
+      "disable-scroll": false,
+      "persistent-workspaces": {
+        "11": [
+          "DP-2"
+        ],
+        "12": [
+          "DP-2"
+        ],
+        "13": [
+          "DP-2"
+        ],
+        "14": [
+          "DP-2"
+        ],
+        "15": [
+          "DP-2"
+        ],
+        "16": [
+          "DP-2"
+        ],
+        "17": [
+          "DP-2"
+        ],
+        "18": [
+          "DP-2"
+        ],
+        "19": [
+          "DP-2"
+        ],
+        "20": [
+          "DP-2"
+        ]
+      },
+      "format": "{name}"
+    }
+  },
+  {
+    "name": "hdmi",
+    "output": "HDMI-A-1",
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "include": [
+      "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+      "custom/modhint",
+      "sway/workspaces",
+      "sway/mode",
+      "custom/layout"
+    ],
+    "modules-center": [
+      "sway/window"
+    ],
+    "modules-right": [
+      "custom/media-info",
+      "custom/media-prev",
+      "custom/media-play",
+      "custom/media-next",
+      "custom/media",
+      "pulseaudio",
+      "network",
+      "clock"
+    ],
+    "custom/modhint": {
+      "format": "󰘵  Alt L",
+      "tooltip": false,
+      "on-click": "pkill -x fuzzel || fuzzel --output=HDMI-A-1"
+    },
+    "sway/workspaces": {
+      "all-outputs": false,
+      "disable-scroll": false,
+      "persistent-workspaces": {
+        "21": [
+          "HDMI-A-1"
+        ],
+        "22": [
+          "HDMI-A-1"
+        ],
+        "23": [
+          "HDMI-A-1"
+        ],
+        "24": [
+          "HDMI-A-1"
+        ],
+        "25": [
+          "HDMI-A-1"
+        ],
+        "26": [
+          "HDMI-A-1"
+        ],
+        "27": [
+          "HDMI-A-1"
+        ],
+        "28": [
+          "HDMI-A-1"
+        ],
+        "29": [
+          "HDMI-A-1"
+        ],
+        "30": [
+          "HDMI-A-1"
+        ]
+      },
+      "format": "{name}"
+    }
+  }
+]

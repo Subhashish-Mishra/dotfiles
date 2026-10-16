@@ -1,0 +1,16 @@
+color=11111b
+font=FiraCode Nerd Font Mono
+indicator-radius=90
+indicator-thickness=8
+inside-color=1e1e2e
+ring-color=cba6f7
+key-hl-color=f5c2e7
+bs-hl-color=f38ba8
+line-color=00000000
+text-color=cdd6f4
+inside-ver-color=1e1e2e
+ring-ver-color=89b4fa
+inside-wrong-color=1e1e2e
+ring-wrong-color=f38ba8
+separator-color=00000000
+show-failed-attempts

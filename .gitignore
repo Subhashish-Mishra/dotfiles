@@ -1,0 +1,5 @@
+config/sway/wallpaper*.png
+config/sway/bar-choice
+config/sway/layout-mode
+*.bak
+*.bk

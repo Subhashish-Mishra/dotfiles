@@ -1,0 +1,5 @@
+# SwayFX main config -- everything lives in config.d/, loaded in filename order.
+#   00-variables   01-outputs   02-input    03-appearance  04-windows
+#   10-keys-super  11-keys-altl 12-keys-altr 13-keys-common 14-mouse 15-media 16-modes
+#   20-bar         30-autostart
+include ~/.config/sway/config.d/*.conf

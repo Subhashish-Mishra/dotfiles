@@ -1,0 +1,219 @@
+* { font-family: "FiraCode Nerd Font Mono"; font-size: 13px; border: none; border-radius: 0; min-height: 0; }
+window#waybar { background: transparent; color: #cdd6f4; }
+
+/* every module is a floating pill */
+#custom-modhint, #workspaces, #mode, #custom-layout, #window, #pulseaudio, #network,
+#cpu, #memory, #tray, #clock, #custom-notif, #custom-power {
+  background: rgba(30, 30, 46, 0.80);
+  border-radius: 12px;
+  padding: 0 12px;
+  margin: 0;
+}
+#window { background: transparent; color: #a6adc8; }
+
+/* accent colour = which modifier owns this monitor */
+.dp1 #custom-modhint   { background: #d0a8ff; color: #11111b; font-weight: bold; }
+.dp2 #custom-modhint   { background: #62b6ff; color: #11111b; font-weight: bold; }
+.hdmi #custom-modhint  { background: #4dffa0; color: #11111b; font-weight: bold; }
+
+#workspaces { padding: 0 4px; }
+/* default = workspace has windows: bright text + accent underline */
+#workspaces button { padding: 0 8px; margin: 4px 2px; color: #cdd6f4; background: transparent;
+  border-radius: 9px; border-bottom: 2px solid #a6adc8; }
+/* empty workspace: dim, no underline */
+#workspaces button.empty { color: #585b70; border-bottom: 2px solid transparent; }
+#workspaces button:hover { background: #45475a; color: #ffffff; }
+/* shown on a monitor that doesn't have keyboard focus: outlined */
+#workspaces button.visible { color: #ffffff; font-weight: bold; }
+/* the focused workspace: solid, bright, dark text */
+#workspaces button.focused { color: #11111b; font-weight: bold; border-bottom-color: transparent; }
+.dp1 #workspaces button.visible  { border-bottom-color: #d0a8ff; background: rgba(208,168,255,0.25); }
+.dp2 #workspaces button.visible  { border-bottom-color: #62b6ff; background: rgba(98,182,255,0.25); }
+.hdmi #workspaces button.visible { border-bottom-color: #4dffa0; background: rgba(77,255,160,0.25); }
+.dp1 #workspaces button.focused  { background: #d0a8ff; }
+.dp2 #workspaces button.focused  { background: #62b6ff; }
+.hdmi #workspaces button.focused { background: #4dffa0; }
+.dp1 #workspaces button:not(.empty):not(.focused)  { border-bottom-color: #d0a8ff; }
+.dp2 #workspaces button:not(.empty):not(.focused)  { border-bottom-color: #62b6ff; }
+.hdmi #workspaces button:not(.empty):not(.focused) { border-bottom-color: #4dffa0; }
+#workspaces button.urgent { background: #ff6b8b; color: #11111b; }
+
+#mode { background: #f38ba8; color: #1e1e2e; }
+#custom-layout:hover, #custom-notif:hover, #pulseaudio:hover, #network:hover, #clock:hover { background: #313244; }
+#pulseaudio { color: #fab387; }
+#network    { color: #89dceb; }
+#cpu        { color: #a6e3a1; }
+#memory     { color: #f9e2af; }
+#clock      { color: #f5c2e7; }
+#custom-power { color: #f38ba8; padding: 0 14px; }
+#custom-power:hover { background: #f38ba8; color: #1e1e2e; }
+tooltip { background: #1e1e2e; border: 1px solid #cba6f7; border-radius: 10px; }
+
+/* ---- media ---- */
+/* The pill background doubles as a progress bar: the class pNN (set by media.sh) fills NN% */
+#custom-media { min-width: 270px; padding: 0 16px; background: rgba(30,30,46,0.80); border-radius: 12px; color: #a6adc8; }
+#custom-media.playing { color: #ffffff; }
+#custom-media.none { color: #585b70; }
+#custom-media-info, #custom-media-prev, #custom-media-play, #custom-media-next { background: rgba(30,30,46,0.80); border-radius: 12px; color: #cdd6f4; }
+#custom-media-prev, #custom-media-play, #custom-media-next { font-size: 16px; padding: 0 12px; margin: 0; }
+#custom-media-prev:hover, #custom-media-play:hover, #custom-media-next:hover { background: #45475a; color: #ffffff; }
+#custom-media-info { padding: 0 14px; }
+.dp1 #custom-media.playing { color: rgb(208,168,255); }
+
+.dp1 #custom-media.p0 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 0%, rgba(30,30,46,0.80) 0%); }
+.dp1 #custom-media.p2 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 2%, rgba(30,30,46,0.80) 2%); }
+.dp1 #custom-media.p4 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 4%, rgba(30,30,46,0.80) 4%); }
+.dp1 #custom-media.p6 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 6%, rgba(30,30,46,0.80) 6%); }
+.dp1 #custom-media.p8 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 8%, rgba(30,30,46,0.80) 8%); }
+.dp1 #custom-media.p10 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 10%, rgba(30,30,46,0.80) 10%); }
+.dp1 #custom-media.p12 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 12%, rgba(30,30,46,0.80) 12%); }
+.dp1 #custom-media.p14 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 14%, rgba(30,30,46,0.80) 14%); }
+.dp1 #custom-media.p16 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 16%, rgba(30,30,46,0.80) 16%); }
+.dp1 #custom-media.p18 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 18%, rgba(30,30,46,0.80) 18%); }
+.dp1 #custom-media.p20 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 20%, rgba(30,30,46,0.80) 20%); }
+.dp1 #custom-media.p22 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 22%, rgba(30,30,46,0.80) 22%); }
+.dp1 #custom-media.p24 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 24%, rgba(30,30,46,0.80) 24%); }
+.dp1 #custom-media.p26 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 26%, rgba(30,30,46,0.80) 26%); }
+.dp1 #custom-media.p28 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 28%, rgba(30,30,46,0.80) 28%); }
+.dp1 #custom-media.p30 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 30%, rgba(30,30,46,0.80) 30%); }
+.dp1 #custom-media.p32 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 32%, rgba(30,30,46,0.80) 32%); }
+.dp1 #custom-media.p34 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 34%, rgba(30,30,46,0.80) 34%); }
+.dp1 #custom-media.p36 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 36%, rgba(30,30,46,0.80) 36%); }
+.dp1 #custom-media.p38 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 38%, rgba(30,30,46,0.80) 38%); }
+.dp1 #custom-media.p40 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 40%, rgba(30,30,46,0.80) 40%); }
+.dp1 #custom-media.p42 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 42%, rgba(30,30,46,0.80) 42%); }
+.dp1 #custom-media.p44 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 44%, rgba(30,30,46,0.80) 44%); }
+.dp1 #custom-media.p46 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 46%, rgba(30,30,46,0.80) 46%); }
+.dp1 #custom-media.p48 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 48%, rgba(30,30,46,0.80) 48%); }
+.dp1 #custom-media.p50 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 50%, rgba(30,30,46,0.80) 50%); }
+.dp1 #custom-media.p52 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 52%, rgba(30,30,46,0.80) 52%); }
+.dp1 #custom-media.p54 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 54%, rgba(30,30,46,0.80) 54%); }
+.dp1 #custom-media.p56 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 56%, rgba(30,30,46,0.80) 56%); }
+.dp1 #custom-media.p58 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 58%, rgba(30,30,46,0.80) 58%); }
+.dp1 #custom-media.p60 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 60%, rgba(30,30,46,0.80) 60%); }
+.dp1 #custom-media.p62 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 62%, rgba(30,30,46,0.80) 62%); }
+.dp1 #custom-media.p64 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 64%, rgba(30,30,46,0.80) 64%); }
+.dp1 #custom-media.p66 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 66%, rgba(30,30,46,0.80) 66%); }
+.dp1 #custom-media.p68 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 68%, rgba(30,30,46,0.80) 68%); }
+.dp1 #custom-media.p70 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 70%, rgba(30,30,46,0.80) 70%); }
+.dp1 #custom-media.p72 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 72%, rgba(30,30,46,0.80) 72%); }
+.dp1 #custom-media.p74 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 74%, rgba(30,30,46,0.80) 74%); }
+.dp1 #custom-media.p76 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 76%, rgba(30,30,46,0.80) 76%); }
+.dp1 #custom-media.p78 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 78%, rgba(30,30,46,0.80) 78%); }
+.dp1 #custom-media.p80 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 80%, rgba(30,30,46,0.80) 80%); }
+.dp1 #custom-media.p82 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 82%, rgba(30,30,46,0.80) 82%); }
+.dp1 #custom-media.p84 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 84%, rgba(30,30,46,0.80) 84%); }
+.dp1 #custom-media.p86 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 86%, rgba(30,30,46,0.80) 86%); }
+.dp1 #custom-media.p88 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 88%, rgba(30,30,46,0.80) 88%); }
+.dp1 #custom-media.p90 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 90%, rgba(30,30,46,0.80) 90%); }
+.dp1 #custom-media.p92 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 92%, rgba(30,30,46,0.80) 92%); }
+.dp1 #custom-media.p94 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 94%, rgba(30,30,46,0.80) 94%); }
+.dp1 #custom-media.p96 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 96%, rgba(30,30,46,0.80) 96%); }
+.dp1 #custom-media.p98 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 98%, rgba(30,30,46,0.80) 98%); }
+.dp1 #custom-media.p100 { background-image: linear-gradient(to right, rgba(208,168,255,0.38) 100%, rgba(30,30,46,0.80) 100%); }
+.dp2 #custom-media.playing { color: rgb(98,182,255); }
+.dp2 #custom-media.playing, .dp2 #custom-media.paused { }
+.dp2 #custom-media.p0 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 0%, rgba(30,30,46,0.80) 0%); }
+.dp2 #custom-media.p2 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 2%, rgba(30,30,46,0.80) 2%); }
+.dp2 #custom-media.p4 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 4%, rgba(30,30,46,0.80) 4%); }
+.dp2 #custom-media.p6 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 6%, rgba(30,30,46,0.80) 6%); }
+.dp2 #custom-media.p8 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 8%, rgba(30,30,46,0.80) 8%); }
+.dp2 #custom-media.p10 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 10%, rgba(30,30,46,0.80) 10%); }
+.dp2 #custom-media.p12 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 12%, rgba(30,30,46,0.80) 12%); }
+.dp2 #custom-media.p14 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 14%, rgba(30,30,46,0.80) 14%); }
+.dp2 #custom-media.p16 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 16%, rgba(30,30,46,0.80) 16%); }
+.dp2 #custom-media.p18 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 18%, rgba(30,30,46,0.80) 18%); }
+.dp2 #custom-media.p20 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 20%, rgba(30,30,46,0.80) 20%); }
+.dp2 #custom-media.p22 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 22%, rgba(30,30,46,0.80) 22%); }
+.dp2 #custom-media.p24 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 24%, rgba(30,30,46,0.80) 24%); }
+.dp2 #custom-media.p26 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 26%, rgba(30,30,46,0.80) 26%); }
+.dp2 #custom-media.p28 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 28%, rgba(30,30,46,0.80) 28%); }
+.dp2 #custom-media.p30 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 30%, rgba(30,30,46,0.80) 30%); }
+.dp2 #custom-media.p32 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 32%, rgba(30,30,46,0.80) 32%); }
+.dp2 #custom-media.p34 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 34%, rgba(30,30,46,0.80) 34%); }
+.dp2 #custom-media.p36 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 36%, rgba(30,30,46,0.80) 36%); }
+.dp2 #custom-media.p38 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 38%, rgba(30,30,46,0.80) 38%); }
+.dp2 #custom-media.p40 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 40%, rgba(30,30,46,0.80) 40%); }
+.dp2 #custom-media.p42 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 42%, rgba(30,30,46,0.80) 42%); }
+.dp2 #custom-media.p44 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 44%, rgba(30,30,46,0.80) 44%); }
+.dp2 #custom-media.p46 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 46%, rgba(30,30,46,0.80) 46%); }
+.dp2 #custom-media.p48 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 48%, rgba(30,30,46,0.80) 48%); }
+.dp2 #custom-media.p50 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 50%, rgba(30,30,46,0.80) 50%); }
+.dp2 #custom-media.p52 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 52%, rgba(30,30,46,0.80) 52%); }
+.dp2 #custom-media.p54 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 54%, rgba(30,30,46,0.80) 54%); }
+.dp2 #custom-media.p56 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 56%, rgba(30,30,46,0.80) 56%); }
+.dp2 #custom-media.p58 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 58%, rgba(30,30,46,0.80) 58%); }
+.dp2 #custom-media.p60 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 60%, rgba(30,30,46,0.80) 60%); }
+.dp2 #custom-media.p62 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 62%, rgba(30,30,46,0.80) 62%); }
+.dp2 #custom-media.p64 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 64%, rgba(30,30,46,0.80) 64%); }
+.dp2 #custom-media.p66 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 66%, rgba(30,30,46,0.80) 66%); }
+.dp2 #custom-media.p68 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 68%, rgba(30,30,46,0.80) 68%); }
+.dp2 #custom-media.p70 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 70%, rgba(30,30,46,0.80) 70%); }
+.dp2 #custom-media.p72 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 72%, rgba(30,30,46,0.80) 72%); }
+.dp2 #custom-media.p74 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 74%, rgba(30,30,46,0.80) 74%); }
+.dp2 #custom-media.p76 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 76%, rgba(30,30,46,0.80) 76%); }
+.dp2 #custom-media.p78 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 78%, rgba(30,30,46,0.80) 78%); }
+.dp2 #custom-media.p80 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 80%, rgba(30,30,46,0.80) 80%); }
+.dp2 #custom-media.p82 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 82%, rgba(30,30,46,0.80) 82%); }
+.dp2 #custom-media.p84 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 84%, rgba(30,30,46,0.80) 84%); }
+.dp2 #custom-media.p86 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 86%, rgba(30,30,46,0.80) 86%); }
+.dp2 #custom-media.p88 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 88%, rgba(30,30,46,0.80) 88%); }
+.dp2 #custom-media.p90 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 90%, rgba(30,30,46,0.80) 90%); }
+.dp2 #custom-media.p92 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 92%, rgba(30,30,46,0.80) 92%); }
+.dp2 #custom-media.p94 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 94%, rgba(30,30,46,0.80) 94%); }
+.dp2 #custom-media.p96 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 96%, rgba(30,30,46,0.80) 96%); }
+.dp2 #custom-media.p98 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 98%, rgba(30,30,46,0.80) 98%); }
+.dp2 #custom-media.p100 { background-image: linear-gradient(to right, rgba(98,182,255,0.38) 100%, rgba(30,30,46,0.80) 100%); }
+.hdmi #custom-media.playing { color: rgb(77,255,160); }
+.hdmi #custom-media.playing, .hdmi #custom-media.paused { }
+.hdmi #custom-media.p0 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 0%, rgba(30,30,46,0.80) 0%); }
+.hdmi #custom-media.p2 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 2%, rgba(30,30,46,0.80) 2%); }
+.hdmi #custom-media.p4 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 4%, rgba(30,30,46,0.80) 4%); }
+.hdmi #custom-media.p6 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 6%, rgba(30,30,46,0.80) 6%); }
+.hdmi #custom-media.p8 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 8%, rgba(30,30,46,0.80) 8%); }
+.hdmi #custom-media.p10 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 10%, rgba(30,30,46,0.80) 10%); }
+.hdmi #custom-media.p12 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 12%, rgba(30,30,46,0.80) 12%); }
+.hdmi #custom-media.p14 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 14%, rgba(30,30,46,0.80) 14%); }
+.hdmi #custom-media.p16 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 16%, rgba(30,30,46,0.80) 16%); }
+.hdmi #custom-media.p18 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 18%, rgba(30,30,46,0.80) 18%); }
+.hdmi #custom-media.p20 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 20%, rgba(30,30,46,0.80) 20%); }
+.hdmi #custom-media.p22 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 22%, rgba(30,30,46,0.80) 22%); }
+.hdmi #custom-media.p24 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 24%, rgba(30,30,46,0.80) 24%); }
+.hdmi #custom-media.p26 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 26%, rgba(30,30,46,0.80) 26%); }
+.hdmi #custom-media.p28 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 28%, rgba(30,30,46,0.80) 28%); }
+.hdmi #custom-media.p30 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 30%, rgba(30,30,46,0.80) 30%); }
+.hdmi #custom-media.p32 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 32%, rgba(30,30,46,0.80) 32%); }
+.hdmi #custom-media.p34 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 34%, rgba(30,30,46,0.80) 34%); }
+.hdmi #custom-media.p36 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 36%, rgba(30,30,46,0.80) 36%); }
+.hdmi #custom-media.p38 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 38%, rgba(30,30,46,0.80) 38%); }
+.hdmi #custom-media.p40 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 40%, rgba(30,30,46,0.80) 40%); }
+.hdmi #custom-media.p42 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 42%, rgba(30,30,46,0.80) 42%); }
+.hdmi #custom-media.p44 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 44%, rgba(30,30,46,0.80) 44%); }
+.hdmi #custom-media.p46 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 46%, rgba(30,30,46,0.80) 46%); }
+.hdmi #custom-media.p48 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 48%, rgba(30,30,46,0.80) 48%); }
+.hdmi #custom-media.p50 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 50%, rgba(30,30,46,0.80) 50%); }
+.hdmi #custom-media.p52 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 52%, rgba(30,30,46,0.80) 52%); }
+.hdmi #custom-media.p54 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 54%, rgba(30,30,46,0.80) 54%); }
+.hdmi #custom-media.p56 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 56%, rgba(30,30,46,0.80) 56%); }
+.hdmi #custom-media.p58 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 58%, rgba(30,30,46,0.80) 58%); }
+.hdmi #custom-media.p60 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 60%, rgba(30,30,46,0.80) 60%); }
+.hdmi #custom-media.p62 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 62%, rgba(30,30,46,0.80) 62%); }
+.hdmi #custom-media.p64 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 64%, rgba(30,30,46,0.80) 64%); }
+.hdmi #custom-media.p66 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 66%, rgba(30,30,46,0.80) 66%); }
+.hdmi #custom-media.p68 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 68%, rgba(30,30,46,0.80) 68%); }
+.hdmi #custom-media.p70 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 70%, rgba(30,30,46,0.80) 70%); }
+.hdmi #custom-media.p72 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 72%, rgba(30,30,46,0.80) 72%); }
+.hdmi #custom-media.p74 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 74%, rgba(30,30,46,0.80) 74%); }
+.hdmi #custom-media.p76 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 76%, rgba(30,30,46,0.80) 76%); }
+.hdmi #custom-media.p78 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 78%, rgba(30,30,46,0.80) 78%); }
+.hdmi #custom-media.p80 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 80%, rgba(30,30,46,0.80) 80%); }
+.hdmi #custom-media.p82 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 82%, rgba(30,30,46,0.80) 82%); }
+.hdmi #custom-media.p84 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 84%, rgba(30,30,46,0.80) 84%); }
+.hdmi #custom-media.p86 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 86%, rgba(30,30,46,0.80) 86%); }
+.hdmi #custom-media.p88 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 88%, rgba(30,30,46,0.80) 88%); }
+.hdmi #custom-media.p90 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 90%, rgba(30,30,46,0.80) 90%); }
+.hdmi #custom-media.p92 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 92%, rgba(30,30,46,0.80) 92%); }
+.hdmi #custom-media.p94 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 94%, rgba(30,30,46,0.80) 94%); }
+.hdmi #custom-media.p96 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 96%, rgba(30,30,46,0.80) 96%); }
+.hdmi #custom-media.p98 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 98%, rgba(30,30,46,0.80) 98%); }
+.hdmi #custom-media.p100 { background-image: linear-gradient(to right, rgba(77,255,160,0.38) 100%, rgba(30,30,46,0.80) 100%); }
