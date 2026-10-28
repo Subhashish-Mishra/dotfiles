@@ -1,5 +1,7 @@
 #!/bin/sh
 # Start optional helpers if they are installed and not already running.
+# link first so apps started below pick up the sway-only GTK css
+~/.config/sway/scripts/gtk-css.sh &
 run() { command -v "$1" >/dev/null 2>&1 && ! pgrep -x "$1" >/dev/null && "$@" & }
 
 playerctld daemon 2>/dev/null

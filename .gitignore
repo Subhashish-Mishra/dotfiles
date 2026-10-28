@@ -4,3 +4,4 @@ config/sway/layout-mode
 *.bak
 *.bk
 config/gtk-3.0/bookmarks
+config/gtk-3.0/gtk.css
