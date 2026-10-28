@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=GNOME theme: Yaru-dark
+Comment=Reset the GTK theme that the sway session changes
+Exec=gsettings set org.gnome.desktop.interface gtk-theme Yaru-dark
+OnlyShowIn=GNOME;
+NoDisplay=true

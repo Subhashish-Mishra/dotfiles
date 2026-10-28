@@ -12,3 +12,6 @@ for o in DP-1 DP-2 HDMI-A-1; do
   ln -sfn "$HOME/.config/sway/wallpapers/default.png" "$HOME/.config/sway/wallpaper-$o.png"
 done
 echo quickshell > "$HOME/.config/sway/bar-choice"; echo learn > "$HOME/.config/sway/layout-mode"
+# GNOME-only autostart entry
+mkdir -p "$HOME/.config/autostart"
+ln -sfn "$here/autostart/gnome-yaru-dark.desktop" "$HOME/.config/autostart/gnome-yaru-dark.desktop"
