@@ -5,3 +5,5 @@ config/sway/layout-mode
 *.bk
 config/gtk-3.0/bookmarks
 config/gtk-3.0/gtk.css
+config/sway/scripts/span.log
+config/sway/scripts/span_save_*.log
