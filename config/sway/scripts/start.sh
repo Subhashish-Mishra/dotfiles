@@ -12,8 +12,9 @@ if command -v wl-paste >/dev/null && command -v cliphist >/dev/null; then
         wl-paste --type image --watch cliphist store &
     }
 fi
+# polkit-gnome segfaults on Wayland (gdk_x11_get_server_time), so run it via Xwayland.
 for agent in /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 /usr/libexec/polkit-gnome-authentication-agent-1 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 /usr/libexec/hyprpolkitagent /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1; do
-    [ -x "$agent" ] && { pgrep -f "$agent" >/dev/null || "$agent" & break; }
+    [ -x "$agent" ] && { pgrep -f "$agent" >/dev/null || GDK_BACKEND=x11 "$agent" & break; }
 done
 pgrep -f 'kitty --class dropdown' >/dev/null || kitty --class dropdown &
 
